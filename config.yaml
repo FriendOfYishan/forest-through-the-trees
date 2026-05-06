@@ -1,0 +1,27 @@
+data:
+  input_path: data/panel.csv
+  return_col: return
+  date_col: date
+  stock_col: stock_id
+
+model:
+  characteristics:
+    - size
+    - bm
+  depth: 2
+  quantile: 0.5
+  standardize: false
+  allow_reuse: true
+  long_only: false
+
+validation:
+  lambda1_grid: [0.001, 0.01, 0.1]
+  lambda2_grid: [0.001, 0.01, 0.1]
+  target_return_grid: [0.0005, 0.001, 0.002]
+
+split:
+  train_end: 2010-12-31
+  val_end: 2015-12-31
+
+evaluation:
+  annualization: 12
